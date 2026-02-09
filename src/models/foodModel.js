@@ -9,8 +9,6 @@ export const findAll = async (filters = {}) => {
     const where = {};
 
     if (nome) where.nome = { contains: nome, mode: 'insensitive' };
-    if (descricao) where.descricao = { contains: descricao, mode: 'insensitive' };
-    if (preco !== undefined) where.preco = parseFloat(preco);
     if (categoria) where.categoria = { contains: categoria, mode: 'insensitive' };
     if (available !== undefined) where.available = Boolean(available);
 

@@ -42,7 +42,7 @@ export const create = async (req, res) => {
     try {
         if (!req.body || Object.keys(req.body).length === 0) {
             return res.status(400).json({
-                error: 'Corpo da requisição vazio. Envie os dados do exemplo!',
+                error: 'Corpo da requisição vazio. Envie os dados da food!',
             });
         }
 
@@ -59,7 +59,7 @@ export const create = async (req, res) => {
             descricao,
             preco: parseFloat(preco),
             categoria,
-            available: Boolean(available),
+            available: available === 'true' || available === true,
         });
 
         res.status(201).json({
@@ -68,7 +68,7 @@ export const create = async (req, res) => {
         });
     } catch (error) {
         console.error('Erro ao criar:', error);
-        res.status(500).json({ error: 'Erro interno no servidor ao salvar o registro.' });
+        res.status(500).json({ error: 'Erro interno no servidor ao salvar o food.' });
     }
 };
 
@@ -90,15 +90,14 @@ export const update = async (req, res) => {
             return res.status(404).json({ error: 'Food não encontrado para atualizar.' });
         }
 
-        // Arrumar - preciso ver
         const data = await model.update(id, req.body);
         res.json({
-            message: `O registro "${data.nome}" foi atualizado com sucesso!`,
+            message: `A food "${data.nome}" foi atualizado com sucesso!`,
             data,
         });
     } catch (error) {
         console.error('Erro ao atualizar:', error);
-        res.status(500).json({ error: 'Erro ao atualizar registro' });
+        res.status(500).json({ error: 'Erro ao atualizar food' });
     }
 };
 
